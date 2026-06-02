@@ -2,7 +2,7 @@
     -fx-background-color. #2a9d8f;
     -fx-text-fill: white;
 }
-btn-update{
+.btn-update{
     -fx-background-color. #457b9d;
     -fx-text-fill: white;
 }
@@ -15,6 +15,18 @@ btn-update{
     -fx-font-weight: bold;
 }
 .message-error{
+    -fx-text-fill: #d62828;
+    -fx-font-weight: bold;
+}
+
+.error-label {
+    -fx-text-fill: #d62828;
+}
+.card-name-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.login-failed{
     -fx-text-fill: #d62828;
     -fx-font-weight: bold;
 }

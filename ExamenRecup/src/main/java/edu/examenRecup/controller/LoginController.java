@@ -10,7 +10,6 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
-import static jdk.internal.org.commonmark.text.Characters.isBlank;
 
 public class LoginController {
 
@@ -43,6 +42,9 @@ public class LoginController {
             showError("Error al cargar la pantalla principal.");
             e.printStackTrace();
         }
+    }
+    private boolean isBlank(String str) {
+        return str == null || str.trim().isEmpty();
     }
     private void showError(String message) {
         errorLabel.setText(message);

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="400.0" prefWidth="600.0" stylesheets="styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.examenRecup.controller.LoginController">
+    <Label alignment="CENTER" prefHeight="18.0" prefWidth="621.0" styleClass="login-title" text="User Login" style="-fx-font-weight:bold ">
+      <font>
+         <Font size="35.0" />
+      </font></Label>
+
+    <VBox>
+        <Label prefHeight="18.0" prefWidth="586.0" text="Email:">
+         <VBox.margin>
+            <Insets left="30.0" right="30.0" top="50.0" />
+         </VBox.margin></Label>
+        <TextField fx:id="emailField" promptText="Introduce tu email">
+         <VBox.margin>
+            <Insets bottom="5.0" left="30.0" right="30.0" top="5.0" />
+         </VBox.margin></TextField>
+        <Label text="Password:">
+         <VBox.margin>
+            <Insets bottom="5.0" left="30.0" right="30.0" top="40.0" />
+         </VBox.margin></Label>
+        <PasswordField fx:id="passwordField" promptText="Introduce tu password">
+         <VBox.margin>
+            <Insets bottom="5.0" left="30.0" right="30.0" top="5.0" />
+         </VBox.margin></PasswordField>
+      <VBox.margin>
+         <Insets bottom="5.0" left="30.0" right="30.0" top="5.0" />
+      </VBox.margin>
+    </VBox>
+    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" />
+    <Button onAction="#handleLogin" prefHeight="26.0" prefWidth="696.0" styleClass="login-btn" text="Login">
+      <VBox.margin>
+         <Insets left="150.0" right="150.0" />
+      </VBox.margin></Button>
+</VBox>
