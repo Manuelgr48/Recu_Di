@@ -15,7 +15,6 @@ import java.lang.classfile.Label;
 import java.util.List;
 
 import static edu.examenRecup.App.loggedUser;
-import static jdk.internal.org.commonmark.text.Characters.isBlank;
 
 public class MainController {
     @FXML
@@ -60,14 +59,17 @@ public class MainController {
 
         refreshCards();
     }
-    @FXML private void handleLogout() {
+
+    @FXML
+    private void handleLogout() {
         try {
             App.showLogin();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
-    private void refreshCards(){
+
+    private void refreshCards() {
         cardsContainer.getChildren().clear();
 
         List<User> users = new UserDAO().getAllUsers();
@@ -77,7 +79,8 @@ public class MainController {
 
 
     }
-    private VBox createUserCard (User user){
+
+    private VBox createUserCard(User user) {
         VBox card = new VBox(8);
         card.getStyleClass().add("user-card-normal");
 
@@ -95,13 +98,14 @@ public class MainController {
 
         card.getChildren().addAll(nameLabel, nicknameLabel, emailLabel, ageLabel, roleLabel);
 
-        if(loggedUser.getRole() == Role.admin){
+        if (loggedUser.getRole() == Role.admin) {
             card.getStyleClass().add("user-card-admin-hover");
             card.setOnMouseClicked(event -> fillForm(user));
         }
         return card;
     }
-    private void fillForm(User user){
+
+    private void fillForm(User user) {
         idField.setText(String.valueOf(user.getId()));
         nombreField.setText(user.getNombre());
         nicknameField.setText(user.getNickname());
@@ -111,7 +115,8 @@ public class MainController {
         roleComboBox.setValue(user.getRole());
     }
 
-   @FXML private void clearForm(){
+    @FXML
+    private void clearForm() {
         idField.clear();
         nombreField.clear();
         nicknameField.clear();
@@ -120,8 +125,9 @@ public class MainController {
         passwordField.clear();
         roleComboBox.getSelectionModel().clearSelection();
         adminMessageLabel.setText("");
-        adminMessageLabel.getStyleClass().removeAll("message-success","message-error");
+        adminMessageLabel.getStyleClass().removeAll("message-success", "message-error");
     }
+
     private User readUserFromForm(boolean update) {
         {
             if (isBlank(nombreField.getText())
@@ -149,34 +155,93 @@ public class MainController {
             user.setRole(roleComboBox.getValue());
             return user;
         }
-        }
-    private boolean validateUniqueNicknameAndEmail (User user){
-        for(User existingUser : userDAO.getAllUsers()){
+    }
+
+    private boolean validateUniqueNicknameAndEmail(User user) {
+        for (User existingUser : UserDAO.getAllUsers()) {
             boolean sameUser = user.getId() != 0 && existingUser.getId() == user.getId();
 
-            if(!sameUser && existingUser.getNickname().equalsIgnoreCase(user.getNickname())){
+            if (!sameUser && existingUser.getNickname().equalsIgnoreCase(user.getNickname())) {
                 showError("El nickname ya está en uso por otro usuario.");
                 return false;
 
             }
-            if(!sameUser && existingUser.getEmail().equalsIgnoreCase(user.getEmail())){
+            if (!sameUser && existingUser.getEmail().equalsIgnoreCase(user.getEmail())) {
                 showError("El email ya está en uso por otro usuario.");
                 return false;
             }
         }
         return true;
     }
-    @FXML private void handleAdd(){
-        User user = readUserFromForm(false);
-        if(user == null) {return;
-        }
 
-        if(!validateUniqueNicknameAndEmail(user)) {
+    @FXML
+    private void handleAdd() {
+        User user = readUserFromForm(false);
+        if (user == null) {
             return;
         }
-        if()
+
+        if (!validateUniqueNicknameAndEmail(user)) {
+            return;
+        }
+        if (UserDAO.createUser(user)) {
+            showSuccess("Usuario creado exitosamente.");
+            refreshCards();
+            clearForm();
+        } else {
+            showError("Error al crear el usuario. Intente de nuevo.");
+        }
     }
+
+    @FXML
+    private void handleUpdate() {
+        User user = readUserFromForm(true);
+        if (user == null) {
+            return;
+        }
+        if (!validateUniqueNicknameAndEmail(user)) {
+            return;
+        }
+        if (UserDAO.updateUser(user)) {
+            showSuccess("Usuario actualizado exitosamente.");
+            refreshCards();
+            clearForm();
+        } else {
+            showError("Error al actualizar el usuario. Intente de nuevo.");
+        }
     }
+    @FXML private void handleDelete() {
+        if (isBlank(idField.getText())) {
+            showError("Seleccione un usuario para eliminar.");
+            return;
+        }
+        int userId = Integer.parseInt(idField.getText());
+        if (UserDAO.deleteUser(userId)) {
+            showSuccess("Usuario eliminado exitosamente.");
+            refreshCards();
+            clearForm();
+        } else {
+            showError("Error al eliminar el usuario. Intente de nuevo.");
+        }
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+    private void ShowSuccess(String message) {
+        adminMessageLabel.setText(message);
+        adminMessageLabel.getStyleClass().removeAll("message-error","message-success");
+        adminMessageLabel.getStyleClass().add("message-success");
+
+    }
+
+    private void showError(String message) {
+        adminMessageLabel.setText(message);
+        adminMessageLabel.getStyleClass().removeAll("message-error","message-success");
+        adminMessageLabel.getStyleClass().add("message-error");
+    }
+}
+
 
 
 

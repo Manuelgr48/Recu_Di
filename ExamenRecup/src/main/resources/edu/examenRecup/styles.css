@@ -1,0 +1,20 @@
+.btn-add{
+    -fx-background-color. #2a9d8f;
+    -fx-text-fill: white;
+}
+btn-update{
+    -fx-background-color. #457b9d;
+    -fx-text-fill: white;
+}
+.btn-delete{
+    -fx-background-color. #e63946;
+    -fx-text-fill: white;
+}
+.message-success{
+    -fx-text-fill: #2a9d8f;
+    -fx-font-weight: bold;
+}
+.message-error{
+    -fx-text-fill: #d62828;
+    -fx-font-weight: bold;
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.examenRecup.controller.MainController"
+            prefHeight="640" prefWidth="950">
+    <BorderPane prefHeight="640" prefWidth="950" stylesheets="styles.css">
+        <top>
+            <HBox styleClass="top-bar">
+                <VBox>
+                    <Label fx:id="welcomeLabel" styleClass="welcome-label " text="Hola"/>
+                    <Label fx:id="titleLabel" styleClass="window-title-label " text="Vista de Usuarios"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Logout" styleClass="btn-delete" onAction="#handleLogout"/>
+            </HBox>
+        </top>
+        <center>
+            <ScrollPane fitToWidth="true" styleClass="scroll.pane.transparent">
+                <FlowPane fx:id="cardsContainer" styleClass="cards-container"/>
+            </ScrollPane>
+        </center>
+        <right>
+            <VBox fx:id="adminPanel" styleClass="admin-panel">
+              <Label text="Id(solo lectura):"/>
+                <TextField fx:id="idField"/>
+                <Label text="Nombre:"/>
+                <TextField fx:id="nombreField"/>
+                <Label text="Nickname:"/>
+                <TextField fx:id="nicknameField"/>
+                <Label text="Email:"/>
+                <TextField fx:id="emailField"/>
+                <Label text="Edad"/>
+                <TextField fx:id="edadField"/>
+                <Label text="Rol:"/>
+                <ComboBox fx:id="roleComboBox" prefWidth="260.0"/>
+            <HBox styleClass="button-box">
+                <Button text="Clear" onAction="#"
+            </HBox>
+
+
+        </right>
+    </BorderPane>
+
+
+</AnchorPane>
